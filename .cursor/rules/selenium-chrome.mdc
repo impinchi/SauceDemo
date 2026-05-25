@@ -1,0 +1,102 @@
+---
+description: Definitive guidelines for writing robust, maintainable, and readable Selenium automation scripts in Python.
+globs: **/*.py
+alwaysApply: true
+---
+
+# selenium Best Practices
+
+This guide outlines the definitive best practices for using Selenium with Python. Adhere to these rules to ensure your automation scripts are robust, maintainable, and performant.
+
+## 1. Code Organization: Page Object Model (POM)
+
+Always structure your Selenium code using the Page Object Model (POM). This separates UI elements and interactions from your test or scraping logic, making your code highly maintainable and reusable.
+
+✅ **GOOD: Page Object Model**
+```python
+# pages/base_page.py
+from selenium.webdriver.remote.webdriver import WebDriver
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
+
+class BasePage:
+    def __init__(self, driver: WebDriver, timeout: int = 10):
+        self.driver = driver
+        self.wait = WebDriverWait(driver, timeout)
+
+    def _find_element(self, by: By, value: str):
+        return self.wait.until(EC.presence_of_element_located((by, value)))
+```
+
+## 2. Robustness: Explicit Waits
+
+Never use `time.sleep()` or rely solely on implicit waits. Use `WebDriverWait` with `expected_conditions` to explicitly wait for elements to be in a specific state.
+
+✅ **GOOD: Explicit Waits with Expected Conditions**
+```python
+from selenium.webdriver.remote.webdriver import WebDriver
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
+
+# Wait for element to be visible
+dynamic_element = wait.until(EC.visibility_of_element_located((By.ID, "dynamic_content")))
+```
+
+## 3. Driver Management & Headless Execution
+
+Use automated driver management and run browsers in headless mode for performance and CI/CD environments.
+
+✅ **GOOD: Automated driver management, headless with optimized options**
+```python
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+
+def get_headless_chrome_driver() -> webdriver.Chrome:
+    options = Options()
+    options.add_argument("--headless=new")  # Modern headless mode
+    options.add_argument("--no-sandbox")    # Essential for CI/Docker
+    options.add_argument("--disable-dev-shm-usage") # Avoids /dev/shm issues
+    options.add_argument("--window-size=1920,1080") # Ensure consistent rendering
+    options.add_argument("--disable-gpu") # Recommended for headless
+    options.add_argument("--log-level=3") # Suppress verbose logging
+    return webdriver.Chrome(options=options)
+```
+
+## 4. Locator Strategy Prioritization
+
+Choose locators that are robust and least likely to change. Prioritize `By.ID` and `By.CSS_SELECTOR`. Avoid fragile `By.XPATH` unless absolutely necessary.
+
+✅ **GOOD: Robust Locators**
+```python
+# Unique ID (most reliable)
+element = driver.find_element(By.ID, "submitButton")
+# CSS Selector (flexible, powerful, and stable)
+element = driver.find_element(By.CSS_SELECTOR, "button.submit-btn[name='action']")
+```
+
+## 5. Error Handling & Teardown
+
+Implement robust `try...finally` blocks to ensure `driver.quit()` is always called, preventing lingering browser processes. Catch common Selenium exceptions.
+
+```python
+try:
+    driver.get("https://example.com")
+finally:
+    driver.quit() # Ensures browser process is terminated
+```
+
+## 6. Type Hints
+
+Always use Python type hints. They improve code readability, enable static analysis, and reduce bugs.
+
+```python
+from selenium.webdriver.remote.webdriver import WebDriver
+from selenium.webdriver.remote.webelement import WebElement
+from selenium.webdriver.common.by import By
+from typing import Tuple
+
+class MyPage:
+    _SEARCH_INPUT: Tuple[By, str] = (By.ID, "search")
+```

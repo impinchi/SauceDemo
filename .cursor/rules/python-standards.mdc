@@ -1,0 +1,56 @@
+---
+description: Python PEP 8 and PEP 257 coding standards
+globs: **/*.py
+alwaysApply: true
+---
+
+# Python Coding Standards
+
+This project strictly follows PEP 8 for coding style and PEP 257 for docstring conventions.
+
+## 1. Code Style (PEP 8)
+
+- **Indentation**: Use 4 spaces per indentation level.
+- **Line Length**: Limit all lines to a maximum of 79 characters (or 88 if using Black).
+- **Blank Lines**: Surround top-level function and class definitions with two blank lines. Method definitions inside a class are surrounded by a single blank line.
+- **Imports**: Imports should usually be on separate lines. Group them in the following order:
+  1. Standard library imports.
+  2. Related third-party imports.
+  3. Local application/library specific imports.
+- **Naming Conventions**:
+  - `lowercase_with_underscores` for variables, functions, and methods.
+  - `CapitalizedWords` (PascalCase) for classes.
+  - `UPPERCASE_WITH_UNDERSCORES` for constants.
+
+## 2. Docstrings (PEP 257)
+
+- **Requirement**: Write docstrings for all public modules, functions, classes, and methods.
+- **Format**: Use triple double quotes (`"""`).
+- **One-line Docstrings**: For simple cases, the closing quotes are on the same line as the opening quotes.
+- **Multi-line Docstrings**: Consist of a summary line just like a one-line docstring, followed by a blank line, followed by a more elaborate description. The closing quotes are on a line by themselves.
+
+```python
+# ✅ GOOD Example
+
+import os
+import sys
+
+from selenium import webdriver
+
+class ExampleClass:
+    """A simple example class.
+
+    This class demonstrates the required docstring format and
+    naming conventions.
+    """
+
+    CONSTANT_VALUE = 42
+
+    def __init__(self, value: int):
+        """Initialize the ExampleClass with a value."""
+        self.value = value
+
+    def calculate_something(self) -> int:
+        """Calculate and return a value based on the instance's state."""
+        return self.value * self.CONSTANT_VALUE
+```

@@ -1,0 +1,12 @@
+role: admin
+permissions:
+  - create_users
+  - delete_users
+  - view_reports
+  - manage_settings
+credentials:
+  username: admin_user
+  password: secure_admin_password_123
+preferences:
+  theme: dark
+  notifications: true

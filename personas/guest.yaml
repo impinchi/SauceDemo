@@ -1,0 +1,9 @@
+role: guest
+permissions:
+  - view_public_content
+credentials:
+  username: guest_user
+  password: guest_password_456
+preferences:
+  theme: light
+  notifications: false

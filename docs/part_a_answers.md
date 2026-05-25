@@ -68,7 +68,7 @@ The journey is **technically automatable** today. It is **not yet operable** as 
 ### Minimum quality gate before turning the cron on
 1. Suite is green on three consecutive on-demand runs.
 2. A locator change has been simulated and the fix proven to be a one-file change.
-3. Failure artefacts (screenshot, console, HAR) are produced and human-readable.
+3. Failure artefacts (screenshot, console) are produced and human-readable.
 4. A named owner is on the triage rota.
 
 ---
@@ -82,7 +82,7 @@ The journey is **technically automatable** today. It is **not yet operable** as 
 
 These three tests give the team a working framework, a working POM, and proof that the journey is automatable. They run on developer demand and in PRs, not on a schedule.
 
-### Deliberately *not* automate yet
+### Deliberately *do not* automate yet
 - **Scheduled nightly runs.** Not until the environment and account controls above are in place. A flaky nightly job destroys trust in automation faster than no nightly job at all.
 - **Cross-browser execution.** One browser (headless Chrome) is enough until the suite is stable. Cross-browser multiplies flakiness before it multiplies coverage.
 - **Performance and visual regression.** Out of scope and noisy on a shared environment.
